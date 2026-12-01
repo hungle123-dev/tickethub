@@ -1,0 +1,88 @@
+name: Story
+description: Một story trong backlog (tính năng, task kỹ thuật, tài liệu)
+title: "[EPIC-XX] "
+labels: ["story"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Viết theo đúng story trong `docs/TicketHub-M0-Backlog.md`.
+        Tiêu đề dạng `[SEAT-03] Giữ ghế có thời hạn (TTL)`.
+
+  - type: input
+    id: story-id
+    attributes:
+      label: Story ID
+      placeholder: SEAT-03
+    validations:
+      required: true
+
+  - type: dropdown
+    id: epic
+    attributes:
+      label: Epic
+      options:
+        - INF — Hạ tầng repo & quy ước
+        - DOM — Mô hình nghiệp vụ (OOP)
+        - SEAT — Sơ đồ ghế & đặt vé (DSA)
+        - CONC — Concurrency
+        - DOC — Tài liệu & tổng kết
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Ưu tiên
+      options:
+        - P0 — bắt buộc
+        - P1 — nên có
+        - P2 — làm nếu còn thời gian
+    validations:
+      required: true
+
+  - type: dropdown
+    id: points
+    attributes:
+      label: Story point
+      options: ["1", "2", "3", "5", "8"]
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Mô tả
+      description: User story ("Là ..., tôi muốn ..., để ...") hoặc mô tả task kỹ thuật. Ghi lệnh CLI nếu có.
+      placeholder: |
+        Là khách hàng, tôi muốn giữ ghế trong 10 phút để có thời gian thanh toán.
+        Lệnh: tickethub seat hold <eventId> A1 A2 --ttl 600
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Điều kiện kiểm tra được để coi story là xong.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: learning
+    attributes:
+      label: 📚 Kiến thức cần học trước
+      placeholder: Heap / priority queue, inject Clock để test
+
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Definition of Ready
+      options:
+        - label: Mô tả rõ ràng
+        - label: Có acceptance criteria kiểm tra được
+        - label: Đã ước lượng story point
+        - label: Không bị chặn bởi story chưa xong

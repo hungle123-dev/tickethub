@@ -1,0 +1,2 @@
+# Bắt buộc chọn template Story hoặc Bug, không cho tạo issue trống
+blank_issues_enabled: false
