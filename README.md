@@ -1,5 +1,7 @@
 # 🎟️ TicketHub
 
+[![CI](https://github.com/hungle123-dev/tickethub/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hungle123-dev/tickethub/actions/workflows/ci.yml)
+
 Nền tảng đặt vé sự kiện, xây dựng từng bước theo lộ trình Software Engineer.
 
 **Mốc hiện tại: M0.** `tickethub-cli` là ứng dụng dòng lệnh mô phỏng sơ đồ ghế và đặt vé, dữ liệu chạy trong bộ nhớ.

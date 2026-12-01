@@ -1,0 +1,62 @@
+name: Bug
+description: Báo lỗi — chương trình chạy sai so với mong đợi
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Mô tả lỗi
+      description: Lỗi gì, xảy ra ở đâu, ảnh hưởng thế nào.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Các bước tái hiện
+      placeholder: |
+        1. tickethub event create --name "Rock Night" --rows 5 --cols 5
+        2. tickethub seat hold E1 A1
+        3. tickethub seat hold E1 A1
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Kết quả mong đợi
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Kết quả thực tế
+      description: Dán output, stack trace (chạy với `--debug` nếu có).
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Phiên bản / commit
+      placeholder: v0.1.0 hoặc 6a76a6a
+
+  - type: input
+    id: story
+    attributes:
+      label: Story liên quan
+      placeholder: SEAT-03
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Mức độ
+      options:
+        - Nghiêm trọng — sai dữ liệu (vd bán trùng ghế), crash
+        - Trung bình — tính năng chạy sai, có cách né
+        - Nhẹ — hiển thị, thông báo, chính tả
+    validations:
+      required: true
