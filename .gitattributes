@@ -1,0 +1,9 @@
+# Chuẩn hóa xuống dòng trong repo
+* text=auto eol=lf
+
+# Script Windows phải giữ CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# File nhị phân
+*.jar binary

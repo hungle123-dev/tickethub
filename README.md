@@ -1,0 +1,47 @@
+# 🎟️ TicketHub
+
+Nền tảng đặt vé sự kiện, xây dựng từng bước theo lộ trình Software Engineer.
+
+**Mốc hiện tại: M0.** `tickethub-cli` là ứng dụng dòng lệnh mô phỏng sơ đồ ghế và đặt vé, dữ liệu chạy trong bộ nhớ.
+
+- Lộ trình: [docs/SWE-Roadmap.md](docs/SWE-Roadmap.md)
+- Backlog M0: [docs/TicketHub-M0-Backlog.md](docs/TicketHub-M0-Backlog.md)
+- Quyết định kiến trúc: [docs/adr/](docs/adr/)
+
+## Yêu cầu
+
+- JDK 25 trở lên (code biên dịch ra bytecode Java 25)
+- Không cần cài Maven: dùng Maven Wrapper có sẵn trong repo (`mvnw`, Windows dùng `mvnw.cmd` hoặc `.\mvnw`)
+
+## Lệnh thường dùng
+
+| Việc | Lệnh |
+|---|---|
+| Build đầy đủ: compile, test, coverage, kiểm tra format, lint | `./mvnw verify` |
+| Chỉ chạy test | `./mvnw test` |
+| Tự format code | `./mvnw spotless:apply` |
+| Chạy CLI | `./mvnw -q compile exec:java -Dexec.args="--help"` |
+| Xóa kết quả build | `./mvnw clean` |
+
+Báo cáo sau khi build:
+- Test: `target/surefire-reports/`
+- Coverage: `target/site/jacoco/index.html`
+- Checkstyle: `target/checkstyle-result.xml`
+
+## Cấu trúc
+
+```
+src/main/java/io/tickethub/
+├── domain/            # Mô hình nghiệp vụ, Java thuần, không phụ thuộc gì
+├── application/       # Use case
+│   └── port/          # Interface use case cần (repository, clock...)
+├── infrastructure/    # Cài đặt port (in-memory, file JSON)
+├── cli/               # Lệnh picocli, REPL
+└── TicketHubApp.java  # Điểm vào, nối các đối tượng (DI bằng tay)
+```
+
+Quy tắc phụ thuộc: `cli → application → domain`. `domain` không import package nào khác.
+
+## Stack
+
+Java 25 · Maven 3.10 · picocli · JUnit 6 · AssertJ · Spotless (google-java-format) · Checkstyle · JaCoCo
