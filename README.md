@@ -15,6 +15,24 @@ Nền tảng đặt vé sự kiện, xây dựng từng bước theo lộ trình
 - JDK 25 trở lên (code biên dịch ra bytecode Java 25)
 - Không cần cài Maven: dùng Maven Wrapper có sẵn trong repo (`mvnw`, Windows dùng `mvnw.cmd` hoặc `.\mvnw`)
 
+## Bắt đầu
+
+Sau khi clone, bật Git hook một lần để kiểm tra commit message và tên nhánh:
+
+```
+git config core.hooksPath .githooks
+```
+
+## Quy trình làm việc
+
+Trunk-based với nhánh ngắn hạn, PR và squash merge. Chi tiết: [ADR-0001](docs/adr/0001-branching-strategy.md).
+
+1. Chọn story ở cột **Ready** trên [Project board](https://github.com/users/hungle123-dev/projects/3), chuyển sang **In Progress**.
+2. Tạo nhánh từ `main`: `<type>/<STORY-ID>-<mô-tả>`, ví dụ `feat/SEAT-03-hold-seat-ttl`.
+3. Commit theo [Conventional Commits](https://www.conventionalcommits.org/): `feat(seat): add seat hold with TTL`.
+4. Chạy `./mvnw verify`, rồi mở PR. Tiêu đề PR cũng theo Conventional Commits, thân PR có `Closes #<issue>`.
+5. CI xanh thì squash merge. Issue tự đóng, thẻ tự sang **Done**.
+
 ## Lệnh thường dùng
 
 | Việc | Lệnh |

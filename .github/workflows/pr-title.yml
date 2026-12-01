@@ -1,0 +1,35 @@
+# Kiểm tra tiêu đề PR theo Conventional Commits (story INF-02).
+# Vì main dùng squash merge, tiêu đề PR trở thành commit message trên main.
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Conventional PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout script
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+
+      # Tiêu đề đi qua biến môi trường, không chèn trực tiếp ${{ }} vào lệnh shell
+      # (tránh script injection từ tiêu đề PR).
+      - name: Check title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          printf '%s\n' "$PR_TITLE" > "$RUNNER_TEMP/pr-title.txt"
+          bash scripts/check-commit-msg.sh "$RUNNER_TEMP/pr-title.txt"
