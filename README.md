@@ -8,6 +8,8 @@ Nền tảng đặt vé sự kiện, xây dựng từng bước theo lộ trình
 
 - Lộ trình: [docs/SWE-Roadmap.md](docs/SWE-Roadmap.md)
 - Backlog M0: [docs/TicketHub-M0-Backlog.md](docs/TicketHub-M0-Backlog.md)
+- Thuật ngữ nghiệp vụ: [docs/glossary.md](docs/glossary.md)
+- Mô hình nghiệp vụ: [docs/architecture/class-diagram-m0.md](docs/architecture/class-diagram-m0.md)
 - Quyết định kiến trúc: [docs/adr/](docs/adr/)
 
 ## Yêu cầu
