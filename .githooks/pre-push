@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Chặn push nhánh có tên sai quy ước: <type>/<STORY-ID>-<mô-tả-ngắn>
+# Ví dụ: feat/SEAT-03-hold-seat-ttl. Quy ước: docs/adr/0001-branching-strategy.md
+set -euo pipefail
+
+pattern='^(feat|fix|docs|refactor|test|perf|build|ci|chore)/[A-Z]+-[0-9]+-[a-z0-9]+(-[a-z0-9]+)*$'
+zero=0000000000000000000000000000000000000000
+status=0
+
+# git truyền vào mỗi dòng: <local ref> <local sha> <remote ref> <remote sha>
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+  [[ "$local_sha" == "$zero" ]] && continue          # đang xóa nhánh trên remote
+  [[ "$remote_ref" == refs/heads/* ]] || continue    # bỏ qua tag
+  branch=${remote_ref#refs/heads/}
+  [[ "$branch" == "main" ]] && continue              # main do ruleset trên GitHub bảo vệ
+
+  if [[ ! "$branch" =~ $pattern ]]; then
+    cat >&2 <<EOF
+✗ Tên nhánh "$branch" sai quy ước.
+  Định dạng: <type>/<STORY-ID>-<mô-tả-ngắn>
+  Ví dụ:     feat/SEAT-03-hold-seat-ttl, fix/SEAT-04-double-confirm
+  Đổi tên:   git branch -m <tên-mới>
+EOF
+    status=1
+  fi
+done
+
+exit $status

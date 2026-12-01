@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Chặn commit có message sai Conventional Commits.
+# Bật hook (một lần cho mỗi bản clone):  git config core.hooksPath .githooks
+exec "$(git rev-parse --show-toplevel)/scripts/check-commit-msg.sh" "$1"
