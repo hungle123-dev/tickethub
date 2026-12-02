@@ -9,7 +9,9 @@ Bộ bài học này phủ **toàn bộ 10 giai đoạn** trong [SWE Roadmap](..
   - 🟢 **Cần ngay**: dùng trong mốc M0 (CLI) đang làm
   - 🟡 **Cần ở mốc sau**: đọc khi tới mốc M1–M9
   - ⚪ **Bổ trợ**: đọc khi rảnh, mở rộng hiểu biết
-- Mỗi bài có cùng cấu trúc: *Vì sao cần → Khái niệm → Trong TicketHub → Lỗi hay gặp → Tóm tắt → Bài tập (có đáp án)*.
+- Mỗi bài đi theo cùng một mạch: *Mục tiêu bài học → Bài toán trong TicketHub (thử cách ngây thơ, xem nó hỏng ra sao) → Ví dụ đời thường → Khái niệm, đi từng bước, có ✅ tự kiểm tra xen giữa → Bên trong chạy thế nào → Luyện tập (đáp án ẩn) → Áp dụng vào story (quyết định thiết kế, test case) → Sai lầm hay gặp → Câu hỏi phỏng vấn → Ôn tập (tóm tắt, flashcard)*. Chi tiết và cách học với cấu trúc này: [Bài 0.0](00-bat-dau/00-cach-hoc.md).
+- Lời giải và code mẫu của story luôn nằm trong mục ẩn **"chỉ mở sau khi tự làm"**. Mở ra để so sánh, không phải để chép.
+- Mọi đoạn code có in kết quả trong bài đều đã được chạy thật (JDK 21). Chỗ nào chỉ là minh họa hoặc chưa chạy được thì bài ghi rõ.
 - Bắt đầu bằng [Bài 0.0 — Cách học với bộ bài này](00-bat-dau/00-cach-hoc.md).
 
 ---
