@@ -1,7 +1,7 @@
 package io.tickethub;
 
 import io.tickethub.application.CreateEvent;
-import io.tickethub.application.port.EventRepository;
+import io.tickethub.application.port.driven.EventRepository;
 import io.tickethub.cli.EventCommand;
 import io.tickethub.cli.EventCreateCommand;
 import io.tickethub.domain.error.DomainException;

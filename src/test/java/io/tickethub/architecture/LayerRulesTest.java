@@ -56,6 +56,21 @@ class LayerRulesTest {
   }
 
   @Test
+  void portsAreInterfacesGroupedByDirection() {
+    classes()
+        .that()
+        .resideInAPackage("io.tickethub.application.port..")
+        .and()
+        .doNotHaveSimpleName("package-info")
+        .should()
+        .beInterfaces()
+        .andShould()
+        .resideInAnyPackage(
+            "io.tickethub.application.port.driven..", "io.tickethub.application.port.driving..")
+        .check(PRODUCTION_CLASSES);
+  }
+
+  @Test
   void packagesHaveNoCycles() {
     slices().matching("io.tickethub.(*)..").should().beFreeOfCycles().check(PRODUCTION_CLASSES);
   }

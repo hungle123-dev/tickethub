@@ -1,6 +1,6 @@
 package io.tickethub.application;
 
-import io.tickethub.application.port.EventRepository;
+import io.tickethub.application.port.driven.EventRepository;
 import io.tickethub.domain.Event;
 import io.tickethub.domain.EventId;
 import io.tickethub.domain.SeatLayout;
