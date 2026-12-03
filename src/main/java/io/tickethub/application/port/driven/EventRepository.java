@@ -1,4 +1,4 @@
-package io.tickethub.application.port;
+package io.tickethub.application.port.driven;
 
 import io.tickethub.domain.Event;
 import io.tickethub.domain.EventId;

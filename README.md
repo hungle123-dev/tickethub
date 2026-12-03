@@ -76,14 +76,15 @@ Mã thoát: `0` thành công, `1` lỗi nghiệp vụ (ví dụ ngày đã qua),
 src/main/java/io/tickethub/
 ├── domain/            # Mô hình nghiệp vụ, Java thuần, không phụ thuộc gì
 ├── application/       # Use case
-│   └── port/          # Interface use case cần (repository, clock...)
-├── infrastructure/    # Cài đặt port (in-memory, file JSON)
+│   └── port/
+│       └── driven/    # Interface use case cần từ bên ngoài (EventRepository...)
+├── infrastructure/    # Cài đặt driven port (in-memory, file JSON)
 ├── cli/               # Lệnh picocli, REPL
 └── TicketHubApp.java  # Điểm vào, nối các đối tượng (DI bằng tay)
 ```
 
-Quy tắc phụ thuộc: `cli → application → domain`. `domain` không import package nào khác.
+Quy tắc phụ thuộc: `cli → application → domain`, `infrastructure → application`. `domain` không import package nào khác. Các luật này được test kiến trúc (ArchUnit) kiểm tra mỗi lần build. Chi tiết: [ADR-0002](docs/adr/0002-layered-architecture.md).
 
 ## Stack
 
-Java 25 · Maven 3.10 · picocli · JUnit 6 · AssertJ · Spotless (google-java-format) · Checkstyle · JaCoCo
+Java 25 · Maven 3.10 · picocli · JUnit 6 · AssertJ · ArchUnit · Spotless (google-java-format) · Checkstyle · JaCoCo
