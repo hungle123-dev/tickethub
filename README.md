@@ -50,6 +50,26 @@ Báo cáo sau khi build:
 - Coverage: `target/site/jacoco/index.html`
 - Checkstyle: `target/checkstyle-result.xml`
 
+## Lệnh của CLI
+
+| Lệnh | Việc |
+|---|---|
+| `event create --name <tên> --date <yyyy-MM-dd> --rows <1-26> --cols <1-99>` | Tạo sự kiện với sơ đồ ghế trống |
+
+Ví dụ:
+
+```
+./mvnw -q compile exec:java -Dexec.args='event create --name "Rock Night" --date 2027-03-01 --rows 10 --cols 20'
+```
+```
+Đã tạo sự kiện "Rock Night" ngày 2027-03-01, sơ đồ 10 × 20 (200 ghế).
+Mã sự kiện: 86a842e6-a236-438e-9cfb-414e5113541d
+```
+
+Mã thoát: `0` thành công, `1` lỗi nghiệp vụ (ví dụ ngày đã qua), `2` sai cú pháp lệnh.
+
+> Dữ liệu chỉ nằm trong bộ nhớ của một lần chạy: lệnh kết thúc thì sự kiện mất. Lưu lâu dài sẽ có ở các story sau.
+
 ## Cấu trúc
 
 ```

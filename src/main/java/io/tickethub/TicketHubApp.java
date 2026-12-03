@@ -1,18 +1,25 @@
 package io.tickethub;
 
+import io.tickethub.application.CreateEvent;
+import io.tickethub.application.port.EventRepository;
+import io.tickethub.cli.EventCommand;
+import io.tickethub.cli.EventCreateCommand;
+import io.tickethub.domain.error.DomainException;
+import io.tickethub.infrastructure.InMemoryEventRepository;
 import java.io.PrintWriter;
+import java.time.Clock;
 import java.util.concurrent.Callable;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Model.CommandSpec;
+import picocli.CommandLine.ParseResult;
 import picocli.CommandLine.Spec;
 
 /**
  * Điểm vào của TicketHub CLI.
  *
  * <p>Đây cũng là "composition root": nơi duy nhất tạo và nối các đối tượng với nhau (dependency
- * injection bằng tay, xem story DOM-05). Các lệnh con (event, seat, booking...) sẽ được đăng ký ở
- * {@code subcommands} khi làm các story SEAT.
+ * injection bằng tay, xem story DOM-05). Chỉ lớp này biết cài đặt cụ thể nào đứng sau mỗi port.
  */
 @Command(
     name = "tickethub",
@@ -29,12 +36,33 @@ public final class TicketHubApp implements Callable<Integer> {
    * @param args tham số dòng lệnh
    */
   public static void main(String[] args) {
-    System.exit(newCommandLine().execute(args));
+    System.exit(newCommandLine(Clock.systemDefaultZone()).execute(args));
   }
 
-  /** Tạo {@link CommandLine} đã cấu hình; tách riêng để test được mà không gọi System.exit. */
-  static CommandLine newCommandLine() {
-    return new CommandLine(new TicketHubApp());
+  /**
+   * Tạo và nối mọi đối tượng, trả về {@link CommandLine} đã cấu hình. Tách riêng để test được với
+   * đồng hồ cố định mà không gọi {@code System.exit}.
+   */
+  static CommandLine newCommandLine(Clock clock) {
+    EventRepository events = new InMemoryEventRepository();
+    CreateEvent createEvent = new CreateEvent(events, clock);
+
+    CommandLine cmd = new CommandLine(new TicketHubApp());
+    cmd.addSubcommand(
+        new CommandLine(new EventCommand())
+            .addSubcommand(new EventCreateCommand(createEvent, clock.getZone())));
+    cmd.setExecutionExceptionHandler(TicketHubApp::printDomainError);
+    return cmd;
+  }
+
+  /** Lỗi nghiệp vụ: in thông báo dễ đọc thay vì stack trace. Lỗi khác: để picocli xử lý. */
+  private static int printDomainError(Exception ex, CommandLine cmd, ParseResult parseResult)
+      throws Exception {
+    if (ex instanceof DomainException) {
+      cmd.getErr().println("Lỗi: " + ex.getMessage());
+      return CommandLine.ExitCode.SOFTWARE;
+    }
+    throw ex;
   }
 
   @Override
