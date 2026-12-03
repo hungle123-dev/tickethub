@@ -207,3 +207,5 @@ Các method phụ thuộc thời gian nhận tham số `Instant now` thay vì g�
 | `io.tickethub.domain.pricing` | `PricingPolicy`, `FixedZonePricing`, `EarlyBirdPricing` |
 | `io.tickethub.domain.error` | Các exception nghiệp vụ trong bảng thuật ngữ |
 | `io.tickethub.application` | Use case phối hợp `Event` và `Booking`: `HoldSeats`, `ConfirmBooking`, `CancelBooking`… |
+| `io.tickethub.application.port.driven` | Interface use case cần từ bên ngoài: `EventRepository` (ADR-0002) |
+| `io.tickethub.infrastructure` | Cài đặt driven port: `InMemoryEventRepository` |

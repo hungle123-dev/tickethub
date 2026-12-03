@@ -90,13 +90,16 @@ src/main/java/io/tickethub/
 │   ├── pricing/       # PricingPolicy và các cài đặt (DOM-04)
 │   └── error/         # Lỗi nghiệp vụ, đều kế thừa DomainException
 ├── application/       # Use case: HoldSeats, ConfirmBooking...
-│   └── port/          # Interface use case cần: EventRepository, ...
-├── infrastructure/    # Cài đặt port: in-memory, file JSON
+│   └── port/
+│       └── driven/    # Interface use case cần từ bên ngoài: EventRepository, ...
+├── infrastructure/    # Cài đặt driven port: in-memory, file JSON
 ├── cli/               # Lệnh picocli, REPL, in sơ đồ ghế
 └── TicketHubApp.java  # Composition root: nối các đối tượng (DI bằng tay)
 ```
 
 **Quy tắc phụ thuộc:** `cli → application → domain`, `infrastructure → application`. Package `domain` **không import** gì từ `application`, `infrastructure`, `cli`, và **không dùng framework** (Spring, Jackson…). Domain phải dùng lại được nguyên vẹn ở M3.
+
+Các luật này được `src/test/java/io/tickethub/architecture/LayerRulesTest.java` (ArchUnit) kiểm tra mỗi lần build; lý do và các "điểm kích hoạt" ở [ADR-0002](docs/adr/0002-layered-architecture.md). Port mới đặt vào `port/driven/` (use case gọi ra) hoặc `port/driving/` (gọi vào use case, từ M3), giữ tên nghiệp vụ, không thêm hậu tố `Port`. Thêm cấu trúc của hexagonal đầy đủ (interface use case, module theo tính năng, mapper) chỉ khi gặp điểm kích hoạt trong ADR-0002.
 
 **Các quyết định đã chốt** (chi tiết ở mục 3 của class diagram):
 - `Event` là aggregate root cho ghế, lượt giữ và hàng chờ. Code bên ngoài không gọi thẳng `seat.hold()`.
